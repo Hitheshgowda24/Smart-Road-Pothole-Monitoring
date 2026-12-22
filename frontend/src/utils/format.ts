@@ -1,0 +1,7 @@
+export const formatNumber = (value?: number, digits = 0) => value === undefined || Number.isNaN(value) ? '—' : new Intl.NumberFormat(undefined, { maximumFractionDigits: digits }).format(value)
+export const formatPercent = (value?: number) => value === undefined ? '—' : `${formatNumber(value <= 1 ? value * 100 : value, 1)}%`
+export const formatDate = (value?: string, withTime = false) => { if (!value) return '—'; const date = new Date(value); return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', ...(withTime ? { timeStyle: 'short' } : {}) }).format(date) }
+export const timeAgo = (value?: string) => { if (!value) return 'Never'; const ms = Date.now() - new Date(value).getTime(); if (Number.isNaN(ms)) return value; const minutes = Math.round(ms / 60000); if (minutes < 1) return 'Just now'; if (minutes < 60) return `${minutes}m ago`; const hours = Math.round(minutes / 60); if (hours < 24) return `${hours}h ago`; return `${Math.round(hours / 24)}d ago` }
+export const titleCase = (value?: string) => value ? value.replace(/[_-]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : 'Unknown'
+export const scoreTone = (score?: number) => score === undefined ? 'neutral' : score >= 80 ? 'success' : score >= 60 ? 'warning' : 'danger'
+export const riskTone = (score?: number) => score === undefined ? 'neutral' : (score <= 1 ? score * 100 : score) >= 75 ? 'danger' : (score <= 1 ? score * 100 : score) >= 45 ? 'warning' : 'success'

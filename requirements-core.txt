@@ -1,0 +1,2 @@
+# Backend, simulator, reports, and tests without the optional heavy vision/ML stack.
+-r backend/requirements.txt

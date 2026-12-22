@@ -1,0 +1,50 @@
+# Python
+.venv/
+.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Runtime and secrets
+.env
+backend/.env
+backend/smart_road.db
+backend/uploads/
+data/*
+!data/README.md
+models/*.joblib
+!models/maintenance-demo-synthetic.joblib
+models/*.pt
+models/*.onnx
+runs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build and release
+wokwi/build/
+release/
+*.zip
+
+# Django extra
+backend_django/.env
+*.sqlite3
+backend_django/media/
+media/
+
+# Django extra
+backend_django/.env
+*.sqlite3
+backend_django/media/
+media/

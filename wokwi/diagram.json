@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "author": "RoadSense - Raspberry Pi Pico W",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-pi-pico-2w", "id": "pico", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu", "top": -160, "left": -190, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -165,
+      "left": 170,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sonar",
+      "top": 210,
+      "left": -190,
+      "attrs": { "distance": "100" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot",
+      "top": 219.5,
+      "left": 623.8,
+      "attrs": { "value": "300" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "modeButton",
+      "top": 111.8,
+      "left": 249.6,
+      "attrs": { "color": "blue", "label": "AUTO / MANUAL" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "greenLed",
+      "top": -70,
+      "left": 330,
+      "attrs": { "color": "green", "label": "NORMAL" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "yellowLed",
+      "top": -10,
+      "left": 330,
+      "attrs": { "color": "yellow", "label": "WARNING" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "redLed",
+      "top": 50,
+      "left": 330,
+      "attrs": { "color": "red", "label": "CRITICAL" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 175,
+      "left": -290,
+      "attrs": { "volume": "1" }
+    }
+  ],
+  "connections": [
+    [ "pico:GP4", "imu:SDA", "green", [] ],
+    [ "pico:GP5", "imu:SCL", "blue", [] ],
+    [ "pico:3V3", "imu:VCC", "red", [] ],
+    [ "pico:GND.1", "imu:GND", "black", [] ],
+    [ "pico:GP4", "oled:SDA", "green", [] ],
+    [ "pico:GP5", "oled:SCL", "blue", [] ],
+    [ "pico:3V3", "oled:VCC", "red", [] ],
+    [ "pico:GND.1", "oled:GND", "black", [] ],
+    [ "pico:GP16", "sonar:TRIG", "orange", [] ],
+    [ "pico:GP17", "sonar:ECHO", "purple", [] ],
+    [ "pico:VBUS", "sonar:VCC", "red", [] ],
+    [ "pico:GND.2", "sonar:GND", "black", [] ],
+    [ "pico:3V3", "pot:VCC", "red", [] ],
+    [ "pico:GND.2", "pot:GND", "black", [] ],
+    [ "pico:GP26", "pot:SIG", "cyan", [] ],
+    [ "pico:GP14", "modeButton:1.l", "gray", [] ],
+    [ "modeButton:2.l", "pico:GND.2", "black", [] ],
+    [ "pico:GP10", "greenLed:A", "green", [] ],
+    [ "greenLed:C", "pico:GND.1", "black", [] ],
+    [ "pico:GP11", "yellowLed:A", "yellow", [] ],
+    [ "yellowLed:C", "pico:GND.1", "black", [] ],
+    [ "pico:GP12", "redLed:A", "red", [] ],
+    [ "redLed:C", "pico:GND.1", "black", [] ],
+    [ "pico:GP13", "buzzer:1", "pink", [] ],
+    [ "buzzer:2", "pico:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

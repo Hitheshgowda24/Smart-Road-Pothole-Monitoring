@@ -1,0 +1,12 @@
+{
+  "node_id": "NODE_002",
+  "display_name": "Central Corridor Node",
+  "road_segment_id": "SEGMENT_002",
+  "location": {
+    "latitude": 12.9758,
+    "longitude": 77.5996,
+    "source": "static_configuration"
+  },
+  "nominal_distance_cm": 100.0,
+  "simulation": true
+}

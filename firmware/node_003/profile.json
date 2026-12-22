@@ -1,0 +1,12 @@
+{
+  "node_id": "NODE_003",
+  "display_name": "South Corridor Node",
+  "road_segment_id": "SEGMENT_003",
+  "location": {
+    "latitude": 12.9674,
+    "longitude": 77.5899,
+    "source": "static_configuration"
+  },
+  "nominal_distance_cm": 100.0,
+  "simulation": true
+}

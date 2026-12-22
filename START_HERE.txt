@@ -1,0 +1,18 @@
+ROAD SENSE — QUICK START
+
+1. Open PowerShell in this folder.
+2. Create environment: python -m venv .venv
+3. Install backend: .\.venv\Scripts\python.exe -m pip install -r requirements-core.txt
+4. Install frontend: cd frontend; npm install; cd ..
+5. Start: .\start-app.ps1
+6. Open http://localhost:5173 — classroom dashboard does not require login.
+
+WOKWI LIVE CONNECTION
+1. Keep Django running on port 8000.
+2. Expose port 8000 with a public HTTPS tunnel (Wokwi cannot access localhost).
+3. Put the current tunnel URL + /api/v1/telemetry in wokwi/main.py as API_URL.
+4. Run the Wokwi simulation. Serial Monitor should show Sent: 201 every 5 seconds.
+5. Open Live Dashboard or 3D Road Model; both refresh automatically.
+6. Use the blue button to switch AUTO/MANUAL and turn the potentiometer to change vibration.
+
+See wokwi/README.md for the full setup and troubleshooting steps.

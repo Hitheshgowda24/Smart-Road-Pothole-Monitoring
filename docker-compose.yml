@@ -1,0 +1,66 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smartroad}
+      POSTGRES_USER: ${POSTGRES_USER:-smartroad}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartroad} -d ${POSTGRES_DB:-smartroad}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-smartroad}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB:-smartroad}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      API_KEY_PEPPER: ${API_KEY_PEPPER:?Set API_KEY_PEPPER in .env}
+      SEED_DEVELOPMENT_DATA: ${SEED_DEVELOPMENT_DATA:-false}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:4173,http://localhost:8080
+      UPLOAD_DIR: /app/backend/uploads
+      RDD_WEIGHTS_PATH: ${RDD_WEIGHTS_PATH:-}
+      MAINTENANCE_MODEL_PATH: ${MAINTENANCE_MODEL_PATH:-}
+    volumes:
+      - uploads:/app/backend/uploads
+      - ./models:/app/models:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: ai_service/Dockerfile
+    environment:
+      RDD_WEIGHTS_PATH: ${RDD_WEIGHTS_PATH:-}
+      MAINTENANCE_MODEL_PATH: ${MAINTENANCE_MODEL_PATH:-/app/models/maintenance-demo-synthetic.joblib}
+      AI_SERVICE_KEY: ${AI_SERVICE_KEY:?Set AI_SERVICE_KEY in .env}
+      AI_SERVICE_ENVIRONMENT: ${ENVIRONMENT:-development}
+    volumes:
+      - ./models:/app/models:ro
+    ports:
+      - "8100:8100"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  uploads:
